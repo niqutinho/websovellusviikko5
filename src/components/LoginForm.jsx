@@ -1,6 +1,5 @@
 import {useState} from 'react';
-import {useNavigate} from 'react-router';
-import {useAuthentication} from '../hooks/apiHooks';
+import {useUserContext} from '../hooks/contextHooks';
 import useForm from '../hooks/formHooks';
 
 const initValues = {
@@ -9,19 +8,13 @@ const initValues = {
 };
 
 const LoginForm = () => {
-  const navigate = useNavigate();
-  const {postLogin} = useAuthentication();
+  const {handleLogin} = useUserContext();
   const [errorMessage, setErrorMessage] = useState('');
 
   const doLogin = async (inputs) => {
     setErrorMessage('');
     try {
-      const loginResult = await postLogin(inputs);
-      if (!loginResult.token) {
-        throw new Error('The login response did not include a token.');
-      }
-      localStorage.setItem('token', loginResult.token);
-      navigate('/');
+      await handleLogin(inputs);
     } catch (error) {
       setErrorMessage(
         error instanceof Error ? error.message : 'Login failed.',

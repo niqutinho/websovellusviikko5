@@ -1,14 +1,16 @@
 import {useEffect} from 'react';
+import {useUserContext} from '../hooks/contextHooks';
 
 const Logout = () => {
+  const {handleLogout} = useUserContext();
+
   useEffect(() => {
-    localStorage.removeItem('token');
-  }, []);
+    handleLogout();
+  }, [handleLogout]);
 
   return (
     <section>
-      <h2>Logout</h2>
-      <p>You have been logged out.</p>
+      <p>Logging out...</p>
     </section>
   );
 };

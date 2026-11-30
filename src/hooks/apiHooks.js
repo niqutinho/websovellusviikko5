@@ -32,7 +32,7 @@ const useMedia = () => {
 };
 
 const useAuthentication = () => {
-  const postLogin = async (inputs) => {
+  const postLogin = useCallback(async (inputs) => {
     const fetchOptions = {
       method: 'POST',
       headers: {
@@ -45,7 +45,7 @@ const useAuthentication = () => {
       `${import.meta.env.VITE_AUTH_API}/auth/login`,
       fetchOptions,
     );
-  };
+  }, []);
 
   return {postLogin};
 };
