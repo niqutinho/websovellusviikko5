@@ -1,36 +1,8 @@
-import {useEffect, useState} from 'react';
 import MediaRow from '../components/MediaRow';
-import {fetchData} from '../utils/fetchData';
+import {useMedia} from '../hooks/apiHooks';
 
 const Home = () => {
-  const [mediaArray, setMediaArray] = useState([]);
-
-  useEffect(() => {
-    const getMedia = async () => {
-      try {
-        const media = await fetchData(
-          `${import.meta.env.VITE_MEDIA_API}/media`,
-        );
-        const mediaWithUsernames = await Promise.all(
-          media.map(async (item) => {
-            const user = await fetchData(
-              `${import.meta.env.VITE_AUTH_API}/users/${item.user_id}`,
-            );
-            return {...item, username: user.username};
-          }),
-        );
-
-        setMediaArray(mediaWithUsernames);
-        if (import.meta.env.DEV) {
-          console.log(mediaWithUsernames);
-        }
-      } catch (error) {
-        console.error('Failed to fetch media:', error);
-      }
-    };
-
-    getMedia();
-  }, []);
+  const {mediaArray} = useMedia();
 
   return (
     <section>
