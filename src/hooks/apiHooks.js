@@ -28,7 +28,43 @@ const useMedia = () => {
     getMedia();
   }, []);
 
-  return {mediaArray};
+  const postMedia = async (file, inputs, token) => {
+    const mediaData = {
+      filename: file.filename,
+      filesize: file.filesize,
+      media_type: file.media_type,
+      title: inputs.title,
+      description: inputs.description,
+    };
+
+    return fetchData(`${import.meta.env.VITE_MEDIA_API}/media`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(mediaData),
+    });
+  };
+
+  return {mediaArray, postMedia};
+};
+
+const useFile = () => {
+  const postFile = async (file, token) => {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    return fetchData(`${import.meta.env.VITE_UPLOAD_SERVER}/upload`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    });
+  };
+
+  return {postFile};
 };
 
 const useAuthentication = () => {
@@ -72,4 +108,4 @@ const useUser = () => {
   return {getUserByToken, postUser};
 };
 
-export {useAuthentication, useMedia, useUser};
+export {useAuthentication, useFile, useMedia, useUser};
